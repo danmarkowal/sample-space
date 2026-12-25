@@ -563,6 +563,72 @@ fn render_previews() {
     save(&h, "21-welcome-filters");
 }
 
+/// The pictures in the README. They're public, so use samples whose names may be seen.
+#[test]
+#[ignore = "writes images; see the module docs"]
+fn render_readme() {
+    let folder = preview_folder();
+    let save = |h: &Harness, name: &str| h.save(&folder.join(format!("{name}.bmp")));
+    let mut h = with_samples((1320.0, 840.0));
+    let ctx = h.ctx.clone();
+    h.app.prefs.show_packs = false;
+    // On an empty part of the top bar, so that nothing is pointed at.
+    h.move_to(pos2(1110.0, 16.0));
+    h.app.prefs.stride.reach = 0.8;
+    let hat = find(&h.app, Kind::ClosedHat, 40);
+    h.app.go_to(&ctx, hat);
+    for _ in 0..7 {
+        h.key(Key::N);
+        h.wait(0.3);
+    }
+    h.wait(1.0);
+    save(&h, "map");
+    h.app.prefs.theme = ThemeType::Light;
+    h.wait(1.0);
+    save(&h, "light");
+    h.app.prefs.theme = ThemeType::Dark;
+
+    let kick = find(&h.app, Kind::Kick, 300);
+    h.app.go_to(&ctx, kick);
+    h.app.filter.kinds.toggle(Kind::Drums, Rule::Show);
+    h.app.filter.kinds.toggle(Kind::Hat, Rule::Hide);
+    h.wait(1.5);
+    save(&h, "filter");
+    h.app.filter.clear();
+
+    h.app.prefs.x = Axis::By(Property::Brightness);
+    h.app.prefs.y = Axis::By(Property::Length);
+    h.wait(1.5);
+    save(&h, "axes");
+    h.app.prefs.x = Axis::Similarity;
+    h.app.prefs.y = Axis::Similarity;
+
+    // The packs, with the smallest maker of several unfolded and one of its packs left out.
+    let folders: Vec<PathBuf> = h.app.library.folders.iter().map(|f| f.path.clone()).collect();
+    let inside = |folder: &Path| folders.iter().filter(|f| f.parent() == Some(folder)).cloned().collect::<Vec<_>>();
+    let root = h.app.roots.folders[0].clone();
+    let maker = inside(&root).into_iter().filter(|maker| inside(maker).len() > 3).min_by_key(|maker| inside(maker).len());
+    if let Some(maker) = maker {
+        h.app.flip_open(&format!("folder:{}", maker.display()));
+        h.app.exclude(&inside(&maker)[1], true);
+    }
+    h.app.prefs.show_packs = true;
+    h.app.prefs.color = ColorBy::Pack;
+    h.wait(4.5);
+    save(&h, "packs");
+    h.app.prefs.excluded.clear();
+    h.app.prefs.show_packs = false;
+    h.app.prefs.color = ColorBy::Type;
+
+    command(&mut h, Key::F);
+    h.frame(vec![Event::Text("trap snare".into())]);
+    h.wait(1.0);
+    let snare = find(&h.app, Kind::Snare, 60);
+    h.app.go_to(&ctx, snare);
+    h.wait(1.0);
+    save(&h, "search");
+}
+
 /// The map and the panels next to it in windows of different shapes.
 #[test]
 #[ignore = "writes images; see the module docs"]

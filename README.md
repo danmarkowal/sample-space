@@ -1,6 +1,41 @@
+<div align="center">
+
+<img src="assets/icon.png" width="144" alt="">
+
 # Sample Space
 
-A map of your samples, arranged by how they sound. For macOS and Windows.
+**A map of your samples, arranged by how they sound.**<br>
+Find similar and unusual sounds without searching through hundreds of folders. For macOS and Windows.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/light.png">
+  <img src="docs/map.png" alt="Sample Space: a map with a coloured dot for each of 29,770 samples, grouped by sound, between a panel of filters and a list of hats picked with Nudge">
+</picture>
+
+</div>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/filter.png" alt="The map with only drums on it, and hats hidden"><br>
+      <b>Filter by type, character, key and more.</b> Show all drums but no hats: the closest rule wins.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/axes.png" alt="The samples by brightness from left to right and by length from bottom to top"><br>
+      <b>Choose the axes.</b> Arrange sounds by similarity, or by brightness, length, pitch, tempo and others.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/search.png" alt="A search for trap snare, with the snares it found lit up on the map"><br>
+      <b>Search by genre.</b> <code>trap snare</code> also finds the ones in other packs that would fit.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/packs.png" alt="The list of packs, next to a map coloured by pack"><br>
+      <b>Manage your packs.</b> Add them, take them out, or leave some out of the results for now.
+    </td>
+  </tr>
+</table>
 
 ## Run it
 
@@ -78,6 +113,8 @@ changed in the folders (`src/library/watch.rs`), and then they're compared with 
 cargo test --release
 # Screenshots without a window; the library is kept in PREVIEW_DIR
 PREVIEW_DIR=/some/dir PREVIEW_SAMPLES=/some/samples cargo test --release --lib render_previews -- --ignored
+# The ones at the top of this page, which docs/ has as PNG. They show the names of packs and samples.
+PREVIEW_DIR=/some/dir PREVIEW_SAMPLES=/some/samples cargo test --release --lib render_readme -- --ignored
 ```
 
 ### How accurate it is
