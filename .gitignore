@@ -1,0 +1,6 @@
+/target
+.DS_Store
+__pycache__/
+# These name files in my own sample packs.
+/training/gold.json
+/training/voices.json
