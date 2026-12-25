@@ -37,7 +37,21 @@ Find similar and unusual sounds without searching through hundreds of folders. F
   </tr>
 </table>
 
-## Run it
+## Download and install (macOS)
+
+1. Download [sample-space-macos.zip](https://github.com/danmarkowal/sample-space/releases/latest/download/sample-space-macos.zip), the latest build for Apple Silicon and Intel Macs. Earlier builds are on the [Releases page](https://github.com/danmarkowal/sample-space/releases).
+2. Double-click the zip to unpack it, if your browser hasn't already, and move Sample Space to your Applications folder.
+3. The app isn't notarised by Apple, so macOS blocks a downloaded copy. Allow it by running this in Terminal:
+
+   ```sh
+   xattr -dr com.apple.quarantine "/Applications/Sample Space.app"
+   ```
+
+Every change to the app on `master` is built by GitHub Actions and published as a new release.
+
+## Build it yourself
+
+You need [Rust](https://rustup.rs).
 
 ```sh
 scripts/install-macos.sh   # macOS: builds the app and puts it in the Applications folder

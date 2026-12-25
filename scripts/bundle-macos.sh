@@ -1,14 +1,23 @@
 #!/bin/sh
 # Builds "target/Sample Space.app". It's signed for this Mac only: to give it to others, sign it with
-# a Developer ID and have Apple notarise it.
+# a Developer ID and have Apple notarise it. With --universal it runs on Apple Silicon and Intel; that
+# needs both of rustup's targets, aarch64-apple-darwin and x86_64-apple-darwin.
 set -eu
 cd "$(dirname "$0")/.."
-cargo build --release
+built=target/release/sample-space
+if [ "${1:-}" = --universal ]; then
+    cargo build --release --locked --target aarch64-apple-darwin --target x86_64-apple-darwin
+    mkdir -p target/universal
+    built=target/universal/sample-space
+    lipo -create target/aarch64-apple-darwin/release/sample-space target/x86_64-apple-darwin/release/sample-space -output "$built"
+else
+    cargo build --release
+fi
 app="target/Sample Space.app"
 version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-cp target/release/sample-space "$app/Contents/MacOS/"
+cp "$built" "$app/Contents/MacOS/"
 
 icons=$(mktemp -d)/icon.iconset
 mkdir -p "$icons"
